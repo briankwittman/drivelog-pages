@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>DriveLog sign-in</title>
+</head>
+<body>
+Connecting
+<script>
+// Tesla returns here. Pass only the sign-in code and state on to the server:
+// its firewall rejects the other value Tesla adds (issuer, a web address).
+var from = new URLSearchParams(location.search);
+var to = new URLSearchParams();
+['code', 'state'].forEach(function (name) {
+  if (from.has(name)) to.set(name, from.get(name));
+});
+location.replace('https://bkwittman.com/drivelog/auth/callback?' + to.toString());
+</script>
+</body>
+</html>
